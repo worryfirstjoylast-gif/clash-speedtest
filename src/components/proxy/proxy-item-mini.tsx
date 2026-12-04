@@ -61,7 +61,7 @@ export const ProxyItemMini = (props: Props) => {
       onClick={unresolved ? undefined : () => onClick?.(member)}
       sx={[
         {
-          height: 56,
+          height: speedLabel ? 68 : 56,
           borderRadius: 1.5,
           pl: 1.5,
           pr: 1,

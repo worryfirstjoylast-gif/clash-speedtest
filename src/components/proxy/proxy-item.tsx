@@ -100,7 +100,7 @@ export const ProxyItem = (props: Props) => {
               },
               backgroundColor: bgcolor,
               marginBottom: '8px',
-              height: '40px',
+              height: speedLabel ? '52px' : '40px',
             }
           },
         ]}
