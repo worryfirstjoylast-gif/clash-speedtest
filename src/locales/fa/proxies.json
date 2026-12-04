@@ -37,7 +37,8 @@
       "delayCheckUrl": "آدرس بررسی تأخیر",
       "showBasic": "پراکسی پایه",
       "showDetail": "جزئیات پراکسی",
-      "filter": "فیلتر"
+      "filter": "فیلتر",
+      "speedTest": "آزمون سرعت"
     },
     "placeholders": {
       "delayCheckUrl": "آدرس بررسی تأخیر"

@@ -37,7 +37,8 @@
       "delayCheckUrl": "URL de prueba de latencia",
       "showBasic": "Ocultar detalles del nodo",
       "showDetail": "Mostrar detalles del nodo",
-      "filter": "Filtrar nodos"
+      "filter": "Filtrar nodos",
+      "speedTest": "Prueba de velocidad"
     },
     "placeholders": {
       "delayCheckUrl": "URL de prueba de latencia"

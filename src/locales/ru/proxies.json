@@ -37,7 +37,8 @@
       "delayCheckUrl": "URL для проверки задержки",
       "showBasic": "Показывать меньше информации о прокси",
       "showDetail": "Показывать больше информации о прокси",
-      "filter": "Фильтр"
+      "filter": "Фильтр",
+      "speedTest": "Тест скорости"
     },
     "placeholders": {
       "delayCheckUrl": "URL для проверки задержки"

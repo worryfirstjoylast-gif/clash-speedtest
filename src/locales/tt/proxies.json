@@ -37,7 +37,8 @@
       "delayCheckUrl": "Задержканы тикшерү URL-ы",
       "showBasic": "Прокси турында кыскача мәгълүмат",
       "showDetail": "Прокси турында тулы мәгълүмат",
-      "filter": "Фильтр"
+      "filter": "Фильтр",
+      "speedTest": "Тизлекне тикшерү"
     },
     "placeholders": {
       "delayCheckUrl": "Задержканы тикшерү URL-ы"

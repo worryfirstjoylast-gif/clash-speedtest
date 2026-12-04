@@ -37,7 +37,8 @@
       "delayCheckUrl": "Delay check URL",
       "showBasic": "Proxy basic",
       "showDetail": "Proxy detail",
-      "filter": "Filter"
+      "filter": "Filter",
+      "speedTest": "Speed test"
     },
     "placeholders": {
       "delayCheckUrl": "Delay check URL"
