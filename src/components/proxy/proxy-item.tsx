@@ -160,7 +160,7 @@ export const ProxyItem = (props: Props) => {
             display: isPreset ? 'none' : '',
           }}
         >
-          {member.kind === 'node' && (
+          {member.kind === 'node' && group.type === 'Selector' && (
             <Tooltip title={t('proxies.page.tooltips.speedTest')}>
               <span>
                 <IconButton

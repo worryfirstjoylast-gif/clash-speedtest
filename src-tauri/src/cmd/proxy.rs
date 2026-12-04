@@ -35,6 +35,9 @@ pub async fn get_proxy_view() -> CmdResult<ProxyViewV1> {
 
 #[tauri::command]
 #[specta::specta]
-pub async fn test_node_speed(group_name: String, proxy_name: String) -> CmdResult<feat::NodeSpeedResult> {
+pub async fn test_node_speed(
+    group_name: String,
+    proxy_name: String,
+) -> CmdResult<feat::NodeSpeedResult> {
     feat::test_node_speed(group_name, proxy_name).await.stringify_err()
 }
