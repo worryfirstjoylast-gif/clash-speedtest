@@ -50,12 +50,17 @@ pub async fn test_node_speed(group_name: String, proxy_name: String) -> Result<N
         group.proxy_type == ProxyType::Selector,
         "Bandwidth testing requires a Selector group: {group_name}"
     );
+    let members = group
+        .all
+        .as_ref()
+        .context("The selector group has no member list")?;
+    let matching_members = members
+        .iter()
+        .filter(|name| name.as_str() == proxy_name.as_str())
+        .count();
     ensure!(
-        group
-            .all
-            .as_ref()
-            .is_some_and(|members| members.iter().any(|name| name == &proxy_name)),
-        "Proxy node {proxy_name} is not a member of group {group_name}"
+        matching_members == 1,
+        "Expected one occurrence of {proxy_name} in {group_name}, found {matching_members}"
     );
     let previous = group
         .now
