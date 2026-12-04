@@ -1,5 +1,5 @@
 use super::CmdResult;
-use crate::{cmd::StringifyErr as _, config::Config, core::handle::Handle};
+use crate::{cmd::StringifyErr as _, config::Config, core::handle::Handle, feat};
 use clash_verge_proxy_view::ProxyViewV1;
 
 /// Merges one selection pair into fresh backend state to avoid stale-list overwrites.
@@ -31,4 +31,13 @@ pub async fn get_proxy_view() -> CmdResult<ProxyViewV1> {
     )
     .await
     .stringify_err()
+}
+
+#[tauri::command]
+#[specta::specta]
+pub async fn test_node_speed(
+    group_name: String,
+    proxy_name: String,
+) -> CmdResult<feat::NodeSpeedResult> {
+    feat::test_node_speed(group_name, proxy_name).await.stringify_err()
 }

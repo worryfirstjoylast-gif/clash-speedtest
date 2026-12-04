@@ -122,6 +122,8 @@ export const commands = {
   patchVergeConfig: (payload: IVerge_Deserialize) =>
     __TAURI_INVOKE<null>('patch_verge_config', { payload }),
   testDelay: (url: string) => __TAURI_INVOKE<number>('test_delay', { url }),
+  testNodeSpeed: (groupName: string, proxyName: string) =>
+    __TAURI_INVOKE<NodeSpeedResult>('test_node_speed', { groupName, proxyName }),
   getAppDir: () => __TAURI_INVOKE<string>('get_app_dir'),
   copyIconFile: (path: string, iconInfo: IconInfo) =>
     __TAURI_INVOKE<string>('copy_icon_file', { path, iconInfo }),
@@ -618,6 +620,15 @@ export type NetworkInterfaceView_Serialize = {
   name: string
   addr: InterfaceAddress[]
   mac_addr: string | null
+}
+
+export type NodeSpeedResult = {
+  nodeName: string
+  groupName: string | null
+  downloadBps: number
+  uploadBps: number
+  downloadDisplay: string
+  uploadDisplay: string
 }
 
 export type NoticeStatus =

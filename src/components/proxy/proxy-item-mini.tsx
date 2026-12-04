@@ -1,9 +1,18 @@
-import { CheckCircleOutlineRounded } from '@mui/icons-material'
-import { alpha, Box, ListItemButton, styled, Typography } from '@mui/material'
+import { CheckCircleOutlineRounded, SpeedRounded } from '@mui/icons-material'
+import {
+  alpha,
+  Box,
+  IconButton,
+  ListItemButton,
+  styled,
+  Tooltip,
+  Typography,
+} from '@mui/material'
 import { useTranslation } from 'react-i18next'
 
 import { BaseLoading } from '@/components/base'
 import { useProxyDelayState } from '@/hooks/use-proxy-delay-state'
+import { useProxySpeedState } from '@/hooks/use-proxy-speed-state'
 import delayManager from '@/services/delay'
 import {
   memberDetails,
@@ -35,6 +44,14 @@ export const ProxyItemMini = (props: Props) => {
     member,
     group.name,
   )
+  const { speed, testing, onSpeedTest } = useProxySpeedState(
+    member,
+    group.name,
+  )
+  const speedLabel =
+    speed.downloadDisplay || speed.uploadDisplay
+      ? `↓ ${speed.downloadDisplay || '—'}  ↑ ${speed.uploadDisplay || '—'}`
+      : ''
 
   return (
     <ListItemButton
@@ -44,7 +61,7 @@ export const ProxyItemMini = (props: Props) => {
       onClick={unresolved ? undefined : () => onClick?.(member)}
       sx={[
         {
-          height: 56,
+          height: speedLabel ? 68 : 56,
           borderRadius: 1.5,
           pl: 1.5,
           pr: 1,
@@ -151,12 +168,44 @@ export const ProxyItemMini = (props: Props) => {
                 SMUX
               </TypeBox>
             )}
+            {speedLabel && (
+              <Typography
+                variant="caption"
+                component="div"
+                color="text.secondary"
+                sx={{ fontVariantNumeric: 'tabular-nums', mt: 0.25 }}
+              >
+                {speedLabel}
+              </Typography>
+            )}
           </Box>
         )}
       </Box>
       <Box
         sx={{ ml: 0.5, color: 'primary.main', display: isPreset ? 'none' : '' }}
       >
+        {member.kind === 'node' && group.type === 'Selector' && (
+          <Tooltip title={t('proxies.page.tooltips.speedTest')}>
+            <span>
+              <IconButton
+                size="small"
+                disabled={testing}
+                onClick={(event) => {
+                  event.preventDefault()
+                  event.stopPropagation()
+                  void onSpeedTest()
+                }}
+                sx={{ p: 0.25, color: 'primary.main' }}
+              >
+                {testing ? (
+                  <BaseLoading />
+                ) : (
+                  <SpeedRounded sx={{ fontSize: 15 }} />
+                )}
+              </IconButton>
+            </span>
+          </Tooltip>
+        )}
         {!unresolved && delayValue === -2 && (
           <Widget>
             <BaseLoading />
