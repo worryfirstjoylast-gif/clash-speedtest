@@ -72,7 +72,7 @@ pub async fn test_node_speed(group_name: String, proxy_name: String) -> Result<N
     let host = env::var("CLASH_VERGE_REV_IP")
         .ok()
         .filter(|value| !value.is_empty())
-        .or_else(|| verge.proxy_host.clone())
+        .or_else(|| verge.proxy_host.as_ref().map(|host| host.to_string()))
         .unwrap_or_else(|| "127.0.0.1".to_string());
     let port = MixedPort::effective().await;
     let transfer = build_transfer_client(&host, port)?;
