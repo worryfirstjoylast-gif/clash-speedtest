@@ -585,6 +585,10 @@ async function resolveServiceBundle() {
     path.join(cwd, 'src-tauri', 'Cargo.toml'),
     'utf8',
   )
+  const workspaceManifest = await fsp.readFile(
+    path.join(cwd, 'Cargo.toml'),
+    'utf8',
+  )
   const serviceDependency = cargoManifest
     .split(/\r?\n/)
     .find((line) => line.trimStart().startsWith('clash_verge_service_ipc ='))
@@ -624,6 +628,7 @@ async function resolveServiceBundle() {
     cargoManifest,
     SIDECAR_HOST,
     platform,
+    workspaceManifest,
   )
   const tempDir = path.join(TEMP_DIR, 'clash-verge-service-ipc')
   const tempArchive = path.join(tempDir, archiveFile)
