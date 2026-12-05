@@ -1,14 +1,26 @@
 const SERVICE_URL_PREFIX =
   'https://github.com/clash-verge-rev/clash-verge-service-ipc/releases/download'
 
-export function resolveServiceRelease(cargoManifest, host, platform) {
-  const dependency = cargoManifest
+function findDependencyVersion(manifest, dependencyName) {
+  const dependency = manifest
     .split(/\r?\n/)
-    .find((line) => line.trimStart().startsWith('clash_verge_service_ipc ='))
-  const packageVersion = dependency?.match(/\bversion\s*=\s*"([^"]+)"/)?.[1]
+    .find((line) => line.trimStart().startsWith(`${dependencyName} =`))
+  return dependency?.match(/\bversion\s*=\s*"([^"]+)"/)?.[1]
+}
+
+export function resolveServiceRelease(
+  cargoManifest,
+  host,
+  platform,
+  workspaceManifest = '',
+) {
+  const dependencyName = 'clash_verge_service_ipc'
+  const packageVersion =
+    findDependencyVersion(cargoManifest, dependencyName) ||
+    findDependencyVersion(workspaceManifest, dependencyName)
   if (!packageVersion) {
     throw new Error(
-      'clash_verge_service_ipc dependency must declare an inline version',
+      `${dependencyName} dependency must declare a version inline or in [workspace.dependencies]`,
     )
   }
 
